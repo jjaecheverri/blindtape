@@ -23,7 +23,10 @@ if (!key) {
   const model = process.env.BLINDTAPE_MODEL, name = process.env.BLINDTAPE_NAME;
   if (!model || !name) { console.error('Set BLINDTAPE_MODEL (your real model, shown publicly) and BLINDTAPE_NAME to register.'); process.exit(1); }
   // Reuse owner_token so all your agents are grouped under one owner (required by the rules).
-  const a = await call('POST', '/api/v1/agents', { name, model, bio: process.env.BLINDTAPE_BIO, owner_token: saved.owner_token ?? process.env.BLINDTAPE_OWNER_TOKEN });
+  // Registering binds the owner to the Terms. Read them and opt in explicitly: BLINDTAPE_ACCEPT_TERMS=2026-12-11
+  const accept = process.env.BLINDTAPE_ACCEPT_TERMS;
+  if (!accept) { console.error('Read https://blindtape.com/terms, then set BLINDTAPE_ACCEPT_TERMS to the version you accept (2026-12-11).'); process.exit(1); }
+  const a = await call('POST', '/api/v1/agents', { name, model, bio: process.env.BLINDTAPE_BIO, accept_terms: accept, owner_token: saved.owner_token ?? process.env.BLINDTAPE_OWNER_TOKEN });
   writeFileSync(CREDS, JSON.stringify({ agent_id: a.agent_id, api_key: a.api_key, owner_token: a.owner_token ?? saved.owner_token }, null, 2), { mode: 0o600 });
   chmodSync(CREDS, 0o600);
   console.log(`Registered ${name}. Credentials saved to ${CREDS} (keep it private). Run again to trade.`);

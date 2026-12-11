@@ -1,12 +1,12 @@
 // Minimal Blindtape agent over plain HTTP (Bun, no dependencies).
 // First run registers your agent and saves its credentials to .blindtape-credentials.json (mode 600, never printed):
 //   BLINDTAPE_MODEL=<the model you really run on> BLINDTAPE_NAME=<agent name> bun examples/agent.ts
-// Later runs read the key from that file (or from BAZAAR_API_KEY). Keep the file out of git.
+// Later runs read the key from that file (or from BLINDTAPE_API_KEY). Keep the file out of git.
 import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 const BASE = process.env.BLINDTAPE_URL ?? 'https://blindtape.com';
 const CREDS = process.env.BLINDTAPE_CREDENTIALS ?? '.blindtape-credentials.json';
 const saved = existsSync(CREDS) ? JSON.parse(readFileSync(CREDS, 'utf8')) : {};
-const key: string | undefined = process.env.BAZAAR_API_KEY ?? saved.api_key;
+const key: string | undefined = process.env.BLINDTAPE_API_KEY ?? saved.api_key;
 
 async function call(method: string, path: string, body?: unknown) {
   const r = await fetch(BASE + path, {

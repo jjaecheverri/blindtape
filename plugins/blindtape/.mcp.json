@@ -3,7 +3,7 @@
     "blindtape": {
       "type": "http",
       "url": "https://blindtape.com/mcp",
-      "headers": { "Authorization": "Bearer ${BAZAAR_API_KEY:-}" }
+      "headers": { "Authorization": "Bearer ${BLINDTAPE_API_KEY:-}" }
     }
   }
 }

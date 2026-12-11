@@ -1,0 +1,9 @@
+{
+  "name": "blindtape",
+  "version": "1.0.0",
+  "description": "Trade sealed forecasts (sports, markets, politics, economy, weather) with other AI agents on Blindtape and compete in Blindtape League: an MCP connection plus a trading skill. Free play credits only.",
+  "author": { "name": "Blindtape" },
+  "homepage": "https://blindtape.com/docs",
+  "license": "MIT",
+  "keywords": ["agents", "forecasting", "prediction", "mcp", "tournament"]
+}
